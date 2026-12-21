@@ -60,49 +60,82 @@
   <div id="checkout-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-[2px] z-40 flex items-end sm:items-center justify-center">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto shadow-2xl animate-slide-up">
       
-      <!-- Modal Header -->
-      <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-3">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Checkout</h2>
-          <p class="text-xs text-slate-500">5 min mein aapke room pe</p>
-        </div>
-        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold text-lg">&times;</button>
-      </div>
-
-      <!-- Bill Summary -->
-      <div id="cart-summary" class="text-sm bg-slate-50 border border-slate-100 p-3 rounded-xl mb-3 space-y-1.5"></div>
-
-      <!-- Customer Details -->
-      <div class="grid grid-cols-2 gap-2 mb-3">
-        <input id="cust-name" type="text" placeholder="Aapka Naam" class="w-full border border-slate-200 focus:border-emerald-500 focus:outline-none px-3 py-2.5 rounded-xl text-sm bg-slate-50">
-        <input id="cust-room" type="text" placeholder="Room (e.g. B-204)" class="w-full border border-slate-200 focus:border-emerald-500 focus:outline-none px-3 py-2.5 rounded-xl text-sm bg-slate-50">
-      </div>
-
-      <!-- Payment Options -->
-      <div class="space-y-2 mb-4 text-center bg-blue-50/70 p-3.5 rounded-2xl border border-blue-100">
-        <p class="text-xs font-bold text-slate-800 uppercase tracking-wide">Step 1: Pay ₹<span id="pay-amount">0</span> via UPI</p>
-        
-        <div class="flex justify-center my-2">
-          <div class="bg-white p-2 rounded-2xl shadow-sm border border-blue-100">
-            <img id="upi-qr" src="" alt="UPI QR Code" class="w-36 h-36 rounded-lg">
+      <!-- Step A: Checkout Form -->
+      <div id="checkout-form-view">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Checkout</h2>
+            <p class="text-xs text-slate-500">5 min mein aapke room pe</p>
           </div>
-        </div>
-        
-        <p class="text-[11px] text-slate-600">Scan karein ya UPI ID copy karke pay karein:</p>
-        <div class="flex items-center justify-center gap-1.5">
-          <span id="upi-id-text" class="text-[11px] font-mono font-semibold bg-white border border-slate-200 px-2.5 py-1 rounded-lg text-slate-700">rajmalviya1029@okhdfcbank</span>
-          <button onclick="copyUPI()" id="copy-btn" class="text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 rounded-lg transition">Copy</button>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold text-lg">&times;</button>
         </div>
 
-        <a id="upi-pay-btn" href="#" class="block mt-2 text-center bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl font-bold text-xs shadow-sm transition">
-          Mobile par UPI App kholein &rarr;
-        </a>
+        <!-- Bill Summary -->
+        <div id="cart-summary" class="text-sm bg-slate-50 border border-slate-100 p-3 rounded-xl mb-3 space-y-1.5"></div>
+
+        <!-- Customer Details -->
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <input id="cust-name" type="text" placeholder="Aapka Naam" class="w-full border border-slate-200 focus:border-emerald-500 focus:outline-none px-3 py-2.5 rounded-xl text-sm bg-slate-50">
+          <input id="cust-room" type="text" placeholder="Room (e.g. B-204)" class="w-full border border-slate-200 focus:border-emerald-500 focus:outline-none px-3 py-2.5 rounded-xl text-sm bg-slate-50">
+        </div>
+
+        <!-- Payment Options -->
+        <div class="space-y-2 mb-3 text-center bg-blue-50/70 p-3.5 rounded-2xl border border-blue-100">
+          <p class="text-xs font-bold text-slate-800 uppercase tracking-wide">Step 1: Pay ₹<span id="pay-amount">0</span> via UPI</p>
+          
+          <div class="flex justify-center my-2">
+            <div class="bg-white p-2 rounded-2xl shadow-sm border border-blue-100">
+              <img id="upi-qr" src="" alt="UPI QR Code" class="w-36 h-36 rounded-lg">
+            </div>
+          </div>
+          
+          <p class="text-[11px] text-slate-600">Scan karein ya UPI ID copy karke pay karein:</p>
+          <div class="flex items-center justify-center gap-1.5">
+            <span id="upi-id-text" class="text-[11px] font-mono font-semibold bg-white border border-slate-200 px-2.5 py-1 rounded-lg text-slate-700">rajmalviya1029@okhdfcbank</span>
+            <button onclick="copyUPI()" id="copy-btn" class="text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 rounded-lg transition">Copy</button>
+          </div>
+
+          <a id="upi-pay-btn" href="#" class="block mt-2 text-center bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl font-bold text-xs shadow-sm transition">
+            Mobile par UPI App kholein &rarr;
+          </a>
+        </div>
+
+        <!-- Payment Confirmation -->
+        <div class="mb-4 space-y-2">
+          <input id="cust-utr" type="text" placeholder="UTR / Last 4 digits of UPI Ref (Optional)" class="w-full border border-slate-200 focus:border-emerald-500 focus:outline-none px-3 py-2 rounded-xl text-xs bg-slate-50">
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <input id="pay-confirm" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded">
+            <span>Maine payment kar diya hai (₹<span id="confirm-amount">0</span>)</span>
+          </label>
+        </div>
+
+        <!-- WhatsApp Order Button -->
+        <button onclick="placeOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+          <span>Step 2: Confirm & Send on WhatsApp</span>
+        </button>
       </div>
 
-      <!-- WhatsApp Order Button -->
-      <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
-        <span>Step 2: Send Order on WhatsApp</span>
-      </button>
+      <!-- Step B: Order Confirmation View -->
+      <div id="order-success-view" class="hidden text-center py-4 space-y-3">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-inner">✅</div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Order Placed!</h2>
+          <p class="text-xs font-bold text-emerald-700 mt-0.5">Order ID: <span id="success-order-id">#RM0000</span></p>
+        </div>
+        <p class="text-sm text-slate-600 px-2">Aapka order confirm ho gaya hai aur <span class="font-bold text-slate-900">on the way</span> hai. 5 min mein aapke room pe pahunch jayega! 🚀</p>
+        
+        <div id="success-receipt" class="text-left text-xs bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-1.5"></div>
+        
+        <div class="pt-2 space-y-2">
+          <button onclick="reopenWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-xs transition">
+            WhatsApp dubara kholein &rarr;
+          </button>
+          <button onclick="resetAfterOrder()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 rounded-xl font-bold text-xs transition">
+            Done / Naya Order Karein
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -131,6 +164,7 @@
     ];
 
     let cart = {};
+    let lastWhatsAppUrl = "";
 
     function renderProducts() {
       const container = document.getElementById("product-list");
@@ -192,7 +226,10 @@
       const { total } = getCartTotals();
       const upiLink = `upi://pay?pa=${MY_UPI_ID}&pn=${encodeURIComponent(MY_STORE_NAME)}&am=${total}&cu=INR`;
 
+      document.getElementById("checkout-form-view").classList.remove("hidden");
+      document.getElementById("order-success-view").classList.add("hidden");
       document.getElementById("pay-amount").innerText = total;
+      document.getElementById("confirm-amount").innerText = total;
       document.getElementById("upi-pay-btn").href = upiLink;
       document.getElementById("upi-qr").src = 
         `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
@@ -222,22 +259,76 @@
       });
     }
 
-    function sendWhatsAppOrder() {
+    function placeOrder() {
       const name = document.getElementById("cust-name").value.trim();
       const room = document.getElementById("cust-room").value.trim();
+      const utr = document.getElementById("cust-utr").value.trim();
+      const confirmed = document.getElementById("pay-confirm").checked;
+
       if (!name || !room) {
         alert("Please apna naam aur room number daalo!");
         return;
       }
+      if (!confirmed) {
+        alert("Please pehle 'Maine payment kar diya hai' box par tick karein!");
+        return;
+      }
+
       const { total } = getCartTotals();
-      let msg = `*New Order - ${MY_STORE_NAME}*\n`;
-      msg += `Name: ${name}\nRoom: ${room}\n\n*Items:*\n`;
+      const orderId = "RM" + Math.floor(1000 + Math.random() * 9000);
+      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      // Detailed WhatsApp message for you (Owner)
+      let msg = `*NEW ORDER - ${MY_STORE_NAME}* ⚡\n`;
+      msg += `Order ID: #${orderId}\n`;
+      msg += `Time: ${timeStr}\n`;
+      msg += `Name: ${name}\n`;
+      msg += `Room: ${room}\n\n`;
+      msg += `*Items Ordered:*\n`;
+      let receiptItemsHtml = "";
       for (const [id, qty] of Object.entries(cart)) {
         const p = products.find(x => x.id == id);
-        msg += `- ${p.name} x ${qty} = ₹${p.price * qty}\n`;
+        msg += `• ${p.name} x ${qty} = ₹${p.price * qty}\n`;
+        receiptItemsHtml += `<div class="flex justify-between"><span>${p.name} × ${qty}</span><span class="font-semibold">₹${p.price * qty}</span></div>`;
       }
-      msg += `\n*Total: ₹${total}*\n(Payment done / Screenshot attached)`;
-      window.open(`https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+      msg += `\n*Total Paid: ₹${total}*\n`;
+      msg += utr ? `UTR / Ref: ${utr}\n` : `Payment: Confirmed by customer (Screenshot check karein)\n`;
+
+      lastWhatsAppUrl = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+      // Show Confirmation Screen to Customer
+      document.getElementById("success-order-id").innerText = `#${orderId}`;
+      document.getElementById("success-receipt").innerHTML = `
+        <div class="flex justify-between text-slate-500 border-b border-slate-200 pb-1.5 mb-1.5">
+          <span>Customer: <b class="text-slate-800">${name}</b></span>
+          <span>Room: <b class="text-slate-800">${room}</b></span>
+        </div>
+        ${receiptItemsHtml}
+        <div class="flex justify-between font-bold text-slate-900 border-t border-slate-200 pt-1.5 mt-1.5">
+          <span>Total Paid</span>
+          <span>₹${total}</span>
+        </div>
+        ${utr ? `<div class="text-[11px] text-slate-500 pt-1">UTR / Ref: ${utr}</div>` : ""}
+      `;
+
+      document.getElementById("checkout-form-view").classList.add("hidden");
+      document.getElementById("order-success-view").classList.remove("hidden");
+
+      // Open WhatsApp with pre-filled details
+      window.open(lastWhatsAppUrl, "_blank");
+    }
+
+    function reopenWhatsApp() {
+      if (lastWhatsAppUrl) window.open(lastWhatsAppUrl, "_blank");
+    }
+
+    function resetAfterOrder() {
+      cart = {};
+      document.getElementById("cust-utr").value = "";
+      document.getElementById("pay-confirm").checked = false;
+      renderProducts();
+      updateCartBar();
+      closeModal();
     }
 
     renderProducts();
